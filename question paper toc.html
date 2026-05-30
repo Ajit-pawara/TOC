@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOC — Complete Exam Answers | IT3401</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1a2e;--paper:#fdfaf4;--cream:#f5f0e8;--rule:#c8b99a;
+  --blue:#1a56db;--red:#c0392b;--green:#1a7a4a;--purple:#5b2d8e;
+  --accent:#e67e22;--light-blue:#eef4ff;--light-green:#eefaf4;
+  --light-red:#fef2f0;--light-purple:#f5f0ff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--cream);color:var(--ink);font-family:'Source Serif 4',serif;font-size:15px;line-height:1.8;}
+
+/* COVER PAGE */
+.cover{
+  background:var(--ink);color:#fff;
+  padding:60px 40px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.cover::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(255,255,255,0.02) 40px,rgba(255,255,255,0.02) 80px);
+}
+.cover h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:900;letter-spacing:-1px;position:relative;}
+.cover h2{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#f5c842;margin-top:10px;position:relative;}
+.cover p{color:#aaa;margin-top:8px;font-size:0.9rem;position:relative;}
+.cover-meta{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-top:24px;position:relative;}
+.cover-meta div{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:10px 20px;border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:0.8rem;}
+.cover-meta span{color:#f5c842;display:block;font-size:0.65rem;margin-bottom:4px;letter-spacing:1px;}
+
+/* STICKY NAV */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:var(--ink);
+  display:flex;gap:2px;overflow-x:auto;
+  padding:0 12px;border-bottom:3px solid var(--accent);
+}
+nav a{
+  color:#ccc;text-decoration:none;padding:11px 14px;
+  font-family:'JetBrains Mono',monospace;font-size:0.72rem;
+  white-space:nowrap;transition:all 0.15s;border-bottom:2px solid transparent;
+}
+nav a:hover{color:#f5c842;border-bottom-color:#f5c842;}
+
+/* MAIN LAYOUT */
+.main{max-width:960px;margin:0 auto;padding:40px 20px 60px;}
+
+/* QUESTION BLOCK */
+.q-block{
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-radius:0;
+  margin-bottom:48px;
+  box-shadow:4px 4px 0 rgba(0,0,0,0.07);
+}
+.q-header{
+  background:var(--ink);color:#fff;
+  padding:14px 24px;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:8px;
+}
+.q-header h2{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;}
+.q-header .meta{display:flex;gap:10px;align-items:center;}
+.tag{font-family:'JetBrains Mono',monospace;font-size:0.68rem;padding:3px 10px;border-radius:3px;}
+.tag-marks{background:#f5c842;color:#1a1a2e;}
+.tag-co{background:#1a56db;color:#fff;}
+.tag-bl{background:#1a7a4a;color:#fff;}
+
+.q-body{padding:24px;}
+.question-text{
+  background:var(--light-blue);
+  border-left:4px solid var(--blue);
+  padding:14px 18px;border-radius:0 8px 8px 0;
+  margin-bottom:20px;
+  font-style:italic;color:#1a3a6b;font-size:0.97rem;
+}
+.question-text strong{font-style:normal;}
+
+/* ANSWER CONTENT */
+.ans-section{margin-bottom:16px;}
+.ans-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.02rem;font-weight:700;
+  color:var(--blue);
+  border-bottom:1px dashed var(--rule);
+  padding-bottom:5px;margin-bottom:10px;
+}
+.ans-text{margin-bottom:10px;color:#222;}
+.ans-text b{color:var(--ink);}
+
+/* DEFINITION BOX */
+.def-box{
+  background:var(--light-purple);
+  border:1px solid #c5b3e6;border-radius:6px;
+  padding:14px 18px;margin:12px 0;
+}
+.def-box .label{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--purple);letter-spacing:1px;margin-bottom:6px;}
+
+/* FORMULA / CODE */
+.formula{
+  background:#1a1a2e;color:#a8d8ff;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.88rem;line-height:1.8;
+  padding:16px 20px;border-radius:6px;
+  margin:12px 0;border-left:3px solid var(--accent);
+}
+.formula .comment{color:#6b7a99;}
+.formula .val{color:#f5c842;}
+.formula .kw{color:#ff79c6;}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:0.88rem;}
+th{background:var(--ink);color:#fff;padding:9px 14px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.3px;}
+td{padding:8px 14px;border:1px solid var(--rule);vertical-align:top;}
+tr:nth-child(even) td{background:#faf6ee;}
+.accept-cell{color:var(--green);font-weight:700;}
+.reject-cell{color:var(--red);}
+
+/* SVG DIAGRAMS */
+.diagram-box{
+  background:#fff;
+  border:1px solid var(--rule);
+  border-radius:6px;padding:20px 16px;
+  margin:16px 0;text-align:center;
+  overflow-x:auto;
+}
+.diagram-caption{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.73rem;color:#888;
+  margin-top:10px;letter-spacing:0.5px;text-transform:uppercase;
+}
+
+/* HIGHLIGHT / WARN */
+.note-green{background:var(--light-green);border-left:3px solid var(--green);padding:10px 16px;border-radius:0 6px 6px 0;margin:10px 0;color:#0f4a2a;font-size:0.93rem;}
+.note-red{background:var(--light-red);border-left:3px solid var(--red);padding:10px 16px;border-radius:0 6px 6px 0;margin:10px 0;color:#6b1a1a;font-size:0.93rem;}
+.note-blue{background:var(--light-blue);border-left:3px solid var(--blue);padding:10px 16px;border-radius:0 6px 6px 0;margin:10px 0;color:#1a3a6b;font-size:0.93rem;}
+
+/* STEPS */
+ol.steps li{margin-bottom:8px;padding-left:4px;}
+ul.bullets li{margin-bottom:6px;list-style:disc;margin-left:20px;}
+
+/* MARKS INDICATOR */
+.full-marks{
+  display:inline-block;background:var(--green);color:#fff;
+  font-family:'JetBrains Mono',monospace;font-size:0.7rem;
+  padding:2px 10px;border-radius:2px;margin-left:10px;vertical-align:middle;
+}
+
+/* SEPARATOR */
+.sep{height:1px;background:linear-gradient(90deg,transparent,var(--rule),transparent);margin:24px 0;}
+
+/* GRID */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+
+/* TRACE TABLE */
+.trace{
+  background:#1a1a2e;padding:16px 20px;border-radius:6px;
+  font-family:'JetBrains Mono',monospace;font-size:0.86rem;
+  line-height:2;color:#e2e8f0;overflow-x:auto;margin:12px 0;
+}
+.trace .h{color:#f5c842;}
+.trace .s{color:#a8d8ff;}
+.trace .o{color:#6ee7b7;}
+.trace .arrow{color:#888;}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <h1>Theory of Computer Science</h1>
+  <h2>Complete Model Answer Paper — Summer 2025</h2>
+  <p>Government College of Engineering, Karad · IT3401 · Sem IV IT · Max Marks: 60</p>
+  <div class="cover-meta">
+    <div><span>COURSE CODE</span>IT3401</div>
+    <div><span>DURATION</span>2½ Hours</div>
+    <div><span>DATE</span>28/05/2025</div>
+    <div><span>MAX MARKS</span>60</div>
+    <div><span>ALL QUESTIONS</span>Compulsory</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#q1a">Q1(a) NFA→DFA</a>
+  <a href="#q1b">Q1(b) Moore Machine</a>
+  <a href="#q2a">Q2(a) Regex</a>
+  <a href="#q2b">Q2(b) Closure/Decision</a>
+  <a href="#q3a">Q3(a) RE+Derivation</a>
+  <a href="#q3b">Q3(b) Ambiguous</a>
+  <a href="#q4a">Q4(a) PDA</a>
+  <a href="#q4b">Q4(b) CFL Decision</a>
+  <a href="#q4c">Q4(c) CFL Closure</a>
+  <a href="#q5a">Q5(a) TM Def</a>
+  <a href="#q5b">Q5(b) TM Design</a>
+  <a href="#q5c">Q5(c) UTM</a>
+  <a href="#q6a">Q6(a) TM Variants</a>
+  <a href="#q6b">Q6(b) Halting TM</a>
+  <a href="#q6c">Q6(c) ε-NFA/NULL</a>
+</nav>
+
+<div class="main">
+
+<!-- ════════════════════════════════════
+  Q1(a) — NFA to DFA
+════════════════════════════════════ -->
+<div class="q-block" id="q1a">
+  <div class="q-header">
+    <h2>Q 1(a) — Convert NFA to DFA</h2>
+    <div class="meta">
+      <span class="tag tag-marks">05 Marks</span>
+      <span class="tag tag-co">CO1</span>
+      <span class="tag tag-bl">BL3</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="question-text">
+      <strong>Question:</strong> Convert following NFA into DFA.<br>
+      NFA: State q₀ has self-loop on {a,b}; q₀ →(b)→ q₁; q₁ →(b)→ q₂ (accept state q₂)
+    </div>
+
+    <!-- Step 1: NFA diagram -->
+    <div class="ans-section">
+      <div class="ans-title">Step 1 — Given NFA</div>
+      <div class="diagram-box">
+        <svg width="520" height="160" viewBox="0 0 520 160">
+          <defs>
+            <marker id="ah" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+              <polygon points="0 0, 9 3.5, 0 7" fill="#1a1a2e"/>
+            </marker>
+          </defs>
+          <!-- start arrow -->
+          <line x1="18" y1="80" x2="62" y2="80" stroke="#1a1a2e" stroke-width="2" marker-end="url(#ah)"/>
+          <text x="22" y="70" font-family="'JetBrains Mono'" font-size="11" fill="#888">start</text>
+          <!-- q0 -->
+          <circle cx="92" cy="80" r="28" fill="#eef4ff" stroke="#1a56db" stroke-width="2.5"/>
+          <text x="92" y="86" font-family="'Playfair Display'" font-size="16" text-anchor="middle" font-weight="700" fill="#1a56db">q₀</text>
+          <!-- q0 self-loop a,b -->
+          <path d="M75,53 C55,15 130,15 110,53" fill="none" stroke="#1a56db" stroke-width="2" marker-end="url(#ah)"/>
+          <text x="92" y="12" font-family="'JetBrains Mono'" font-size="13" text-anchor="middle" fill="#c0392b" font-weight="600">a,b</text>
+
+          <!-- q1 -->
+          <circle cx="270" cy="80" r="28" fill="#fff9ee" stroke="#e67e22" stroke-width="2.5"/>
+          <text x="270" y="86" font-family="'Playfair Display'" font-size="16" text-anchor="middle" font-weight="700" fill="#e67e22">q₁</text>
+          <!-- q0→q1 on b -->
+          <line x1="120" y1="80" x2="240" y2="80" stroke="#1a56db" stroke-width="2" marker-end="url(#ah)"/>
+          <text x="180" y="68" font-family="'JetBrains Mono'" font-size="13" text-anchor="middle" fill="#c0392b" font-weight="600">b</text>
+
+          <!-- q2 accept -->
+          <circle cx="430" cy="80" r="28" fill="#eefaf4" stroke="#1a7a4a" stroke-width="2.5"/>
+          <circle cx="430" cy="80" r="21" fill="none" stroke="#1a7a4a" stroke-width="1.5"/>
+          <text x="430" y="86" font-family="'Playfair Display'" font-size="16" text-anchor="middle" font-weight="700" fill="#1a7a4a">q₂</text>
+          <!-- q1→q2 on b -->
+          <line x1="298" y1="80" x2="400" y2="80" stroke="#e67e22" stroke-width="2" marker-end="url(#ah)"/>
+          <text x="350" y="68" font-family="'JetBrains Mono'" font-size="13" text-anchor="middle" fill="#c0392b" font-weight="600">b</text>
+
+          <!-- double circle legend -->
+          <circle cx="460" cy="140" r="10" fill="none" stroke="#1a7a4a" stroke-width="1.5"/>
+          <circle cx="460" cy="140" r="6" fill="none" stroke="#1a7a4a" stroke-width="1"/>
+          <text x="475" y="144" font-family="'JetBrains Mono'" font-size="10" fill="#555">= accept state</text>
+        </svg>
+        <div class="diagram-caption">Figure 1.1 — Given NFA (q₂ is accepting state)</div>
+      </div>
+    </div>
+
+    <!-- NFA Transition Table -->
+    <div class="ans-section">
+      <div class="ans-title">Step 2 — NFA Transition Table</div>
+      <table>
+        <tr><th>State</th><th>On 'a'</th><th>On 'b'</th><th>Accept?</th></tr>
+        <tr><td>q₀</td><td>{q₀}</td><td>{q₀, q₁}</td><td>No</td></tr>
+        <tr><td>q₁</td><td>∅</td><td>{q₂}</td><td>No</td></tr>
+        <tr><td>q₂</td><td>∅</td><td>∅</td><td class="accept-cell">Yes ✓</td></tr>
+      </table>
+    </div>
+
+    <!-- Subset Construction -->
+    <div class="ans-section">
+      <div class="ans-title">Step 3 — Subset Construction (NFA → DFA)</div>
+      <p class="ans-text">Each DFA state = a <b>subset of NFA states</b>. Start state = {q₀}.</p>
+      <table>
+        <tr><th>DFA State</th><th>NFA Subset</th><th>On 'a'</th><th>On 'b'</th><th>Accept?</th></tr>
+        <tr><td><b>A</b> (start)</td><td>{q₀}</td><td>{q₀} = <b>A</b></td><td>{q₀,q₁} = <b>B</b></td><td>No</td></tr>
+        <tr><td><b>B</b></td><td>{q₀, q₁}</td><td>{q₀} = <b>A</b></td><td>{q₀,q₁,q₂} = <b>C</b></td><td>No</td></tr>
+        <tr><td><b>C</b></td><td>{q₀, q₁, q₂}</td><td>{q₀} = <b>A</b></td><td>{q₀,q₁,q₂} = <b>C</b></td><td class="accept-cell">Yes ✓ (has q₂)</td></tr>
+      </table>
+      <div class="note-green">✓ DFA has exactly 3 states: A, B, C. State C is accepting because it contains q₂ (NFA accept state).</div>
+    </div>
+
+    <!-- DFA Diagram -->
+    <div class="ans-section">
+      <div class="ans-title">Step 4 — Equivalent DFA</div>
+      <div class="diagram-box">
+        <svg width="540" height="200" viewBox="0 0 540 200">
+          <defs>
+            <marker id="ah2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+              <polygon points="0 0, 9 3.5, 0 7" fill="#1a1a2e"/>
+            </marker>
+          </defs>
+          <!-- start -->
+          <line x1="15" y1="100" x2="58" y2="100" stroke="#1a1a2e" stroke-width="2" marker-end="url(#ah2)"/>
+          <text x="18" y="89" font-family="'JetBrains Mono'" font-size="10" fill="#888">start</text>
+
+          <!-- State A -->
+          <circle cx="90" cy="100" r="30" fill="#eef4ff" stroke="#1a56db" stroke-width="2.5"/>
+          <text x="90" y="97" font-family="'JetBrains Mono'" font-size="11" text-anchor="middle" font-weight="600" fill="#1a56db">A</text>
+          <text x="90" y="112" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#888">{q₀}</text>
+          <!-- A self-loop on a -->
+          <path d="M72,70 C50,28 130,28 108,70" fill="none" stroke="#1a56db" stroke-width="2" marker-end="url(#ah2)"/>
+          <text x="90" y="24" font-family="'JetBrains Mono'" font-size="13" text-anchor="middle" fill="#c0392b" font-weight="700">a</text>
+
+          <!-- State B -->
+          <circle cx="280" cy="100" r="30" fill="#fff9ee" stroke="#e67e22" stroke-width="2.5"/>
+          <text x="280" y="97" font-family="'JetBrains Mono'" font-size="11" text-anchor="middle" font-weight="600" fill="#e67e22">B</text>
+          <text x="280" y="112" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#888">{q₀,q₁}</text>
+          <!-- A→B on b -->
+          <line x1="120" y1="100" x2="248" y2="100" stroke="#1a56db" stroke-width="2" marker-end="url(#ah2)"/>
+          <text x="184" y="88" font-family="'JetBrains Mono'" font-size="13" text-anchor="middle" fill="#c0392b" font-weight="700">b</text>
+
+          <!-- B→A on a (curved above) -->
+          <path d="M262,72 C210,30 140,30 108,72" fill="none" stroke="#e67e22" stroke-width="2" marker-end="url(#ah2)"/>
+          <text x="185" y="38" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="700">a</text>
+
+          <!-- State C (accept) -->
+          <circle cx="460" cy="100" r="30" fill="#eefaf4" stroke="#1a7a4a" stroke-width="2.5"/>
+          <circle cx="460" cy="100" r="23" fill="none" stroke="#1a7a4a" stroke-width="1.5"/>
+          <text x="460" y="97" font-family="'JetBrains Mono'" font-size="11" text-anchor="middle" font-weight="600" fill="#1a7a4a">C</text>
+          <text x="460" y="112" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#888">{q₀,q₁,q₂}</text>
+          <!-- B→C on b -->
+          <line x1="310" y1="100" x2="428" y2="100" stroke="#e67e22" stroke-width="2" marker-end="url(#ah2)"/>
+          <text x="370" y="88" font-family="'JetBrains Mono'" font-size="13" text-anchor="middle" fill="#c0392b" font-weight="700">b</text>
+          <!-- C→A on a -->
+          <path d="M445,70 C380,20 140,20 109,70" fill="none" stroke="#1a7a4a" stroke-width="2" marker-end="url(#ah2)"/>
+          <text x="278" y="14" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="700">a</text>
+          <!-- C self-loop on b -->
+          <path d="M444,70 C430,30 492,30 476,70" fill="none" stroke="#1a7a4a" stroke-width="2" marker-end="url(#ah2)"/>
+          <text x="487" y="32" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="700">b</text>
+
+          <!-- Accept label -->
+          <text x="460" y="168" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#1a7a4a">ACCEPT</text>
+        </svg>
+        <div class="diagram-caption">Figure 1.2 — Equivalent DFA (3 states: A, B, C). Only C is accepting.</div>
+      </div>
+      <div class="note-blue">
+        <b>Language accepted:</b> Strings over {a,b} that end with "bb". 
+        <br>e.g., "bb" ✓, "abb" ✓, "abbb" ✓, "aababb" ✓ — any string where last 2 symbols are 'b'.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+  Q1(b) — Moore Machine
+════════════════════════════════════ -->
+<div class="q-block" id="q1b">
+  <div class="q-header">
+    <h2>Q 1(b) — Moore Machine for counting "ab"</h2>
+    <div class="meta">
+      <span class="tag tag-marks">05 Marks</span>
+      <span class="tag tag-co">CO1</span>
+      <span class="tag tag-bl">BL3</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="question-text">
+      <strong>Question:</strong> Construct Moore machine that takes all strings of a's and b's, counts number of occurrences of substring 'ab' in terms of 1. Σ={a,b}, Δ={0,1}. Consider 'abaabba' as input string. Show its output string.
+    </div>
+
+    <div class="ans-section">
+      <div class="ans-title">Definition of Moore Machine</div>
+      <div class="def-box">
+        <div class="label">FORMAL DEFINITION</div>
+        A <b>Moore Machine</b> is defined as M = (Q, Σ, Δ, δ, λ, q₀) where:<br>
+        Q = finite set of states; Σ = input alphabet; Δ = output alphabet;<br>
+        δ: Q × Σ → Q (transition); <b>λ: Q → Δ</b> (output depends on state ONLY); q₀ = start state
+      </div>
+    </div>
+
+    <div class="ans-section">
+      <div class="ans-title">State Design</div>
+      <p class="ans-text">We need 3 states to track whether we're in the middle of recognizing "ab":</p>
+      <table>
+        <tr><th>State</th><th>Meaning</th><th>Output λ(q)</th></tr>
+        <tr><td><b>q₀</b></td><td>Initial state / after non-'a' or reset</td><td>0</td></tr>
+        <tr><td><b>q₁</b></td><td>Just saw 'a' — waiting for 'b'</td><td>0</td></tr>
+        <tr><td><b>q₂</b></td><td>Just completed "ab" occurrence → emit 1</td><td><b style="color:var(--green)">1</b></td></tr>
+      </table>
+    </div>
+
+    <div class="ans-section">
+      <div class="ans-title">Transition Table δ(state, input)</div>
+      <table>
+        <tr><th>State</th><th>On input 'a' → next state</th><th>On input 'b' → next state</th><th>Output λ</th></tr>
+        <tr><td><b>q₀</b></td><td>q₁</td><td>q₀</td><td>0</td></tr>
+        <tr><td><b>q₁</b></td><td>q₁</td><td>q₂</td><td>0</td></tr>
+        <tr><td><b>q₂</b></td><td>q₁</td><td>q₀</td><td style="color:var(--green)"><b>1</b></td></tr>
+      </table>
+    </div>
+
+    <!-- Moore Machine Diagram -->
+    <div class="ans-section">
+      <div class="ans-title">Moore Machine State Diagram</div>
+      <div class="diagram-box">
+        <svg width="520" height="220" viewBox="0 0 520 220">
+          <defs>
+            <marker id="mh" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+              <polygon points="0 0, 9 3.5, 0 7" fill="#1a1a2e"/>
+            </marker>
+          </defs>
+
+          <!-- start arrow -->
+          <line x1="15" y1="110" x2="58" y2="110" stroke="#1a1a2e" stroke-width="2" marker-end="url(#mh)"/>
+
+          <!-- q0 / output 0 -->
+          <circle cx="92" cy="110" r="32" fill="#eef4ff" stroke="#1a56db" stroke-width="2.5"/>
+          <text x="92" y="105" font-family="'JetBrains Mono'" font-size="13" text-anchor="middle" font-weight="700" fill="#1a56db">q₀</text>
+          <text x="92" y="122" font-family="'JetBrains Mono'" font-size="11" text-anchor="middle" fill="#888">out=0</text>
+
+          <!-- q0 self on b -->
+          <path d="M72,79 C48,32 136,32 112,79" fill="none" stroke="#1a56db" stroke-width="2" marker-end="url(#mh)"/>
+          <text x="92" y="26" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="700">b</text>
+
+          <!-- q1 / output 0 -->
+          <circle cx="270" cy="110" r="32" fill="#fff9ee" stroke="#e67e22" stroke-width="2.5"/>
+          <text x="270" y="105" font-family="'JetBrains Mono'" font-size="13" text-anchor="middle" font-weight="700" fill="#e67e22">q₁</text>
+          <text x="270" y="122" font-family="'JetBrains Mono'" font-size="11" text-anchor="middle" fill="#888">out=0</text>
+
+          <!-- q0→q1 on a -->
+          <path d="M123,95 C160,70 210,70 238,95" fill="none" stroke="#1a56db" stroke-width="2" marker-end="url(#mh)"/>
+          <text x="180" y="64" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="700">a</text>
+
+          <!-- q1 self on a -->
+          <path d="M252,79 C240,32 300,32 288,79" fill="none" stroke="#e67e22" stroke-width="2" marker-end="url(#mh)"/>
+          <text x="270" y="26" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="700">a</text>
+
+          <!-- q2 accept / output 1 -->
+          <circle cx="450" cy="110" r="32" fill="#eefaf4" stroke="#1a7a4a" stroke-width="2.5"/>
+          <text x="450" y="105" font-family="'JetBrains Mono'" font-size="13" text-anchor="middle" font-weight="700" fill="#1a7a4a">q₂</text>
+          <text x="450" y="122" font-family="'JetBrains Mono'" font-size="11" text-anchor="middle" fill="#1a7a4a" font-weight="700">out=1</text>
+
+          <!-- q1→q2 on b -->
+          <path d="M302,95 C340,70 400,70 418,95" fill="none" stroke="#e67e22" stroke-width="2" marker-end="url(#mh)"/>
+          <text x="360" y="64" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="700">b</text>
+
+          <!-- q2→q1 on a -->
+          <path d="M420,128 C390,175 320,175 298,128" fill="none" stroke="#1a7a4a" stroke-width="2" marker-end="url(#mh)"/>
+          <text x="360" y="188" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="700">a</text>
+
+          <!-- q2→q0 on b (long arc below) -->
+          <path d="M422,135 C360,195 160,195 113,135" fill="none" stroke="#1a7a4a" stroke-width="2" marker-end="url(#mh)"/>
+          <text x="268" y="205" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="700">b</text>
+        </svg>
+        <div class="diagram-caption">Figure 1.3 — Moore Machine for counting "ab". q₂ outputs 1 when "ab" is detected.</div>
+      </div>
+    </div>
+
+    <!-- Trace -->
+    <div class="ans-section">
+      <div class="ans-title">Trace for input "abaabba"</div>
+      <div class="trace">
+<span class="h">Input : </span> <span class="s"> a    b    a    a    b    b    a</span>
+<span class="h">State : </span><span class="s">q₀ → q₁ → q₂ → q₁ → q₁ → q₂ → q₀ → q₁</span>
+<span class="h">Output: </span><span class="o">   0    0    1    0    0    1    0    0</span>
+      </div>
+      <div class="note-green">
+        <b>Output string = "00100100"</b><br>
+        Number of 1's = 2 → <b>Substring "ab" occurs 2 times</b> in "abaabba" ✓<br>
+        (occurrences at positions: ab̲a·ab̲ba → "ab" at index 0 and index 3)
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+  Q2(a) — Regular Expression
+════════════════════════════════════ -->
+<div class="q-block" id="q2a">
+  <div class="q-header">
+    <h2>Q 2(a) — Design Regular Expression</h2>
+    <div class="meta"><span class="tag tag-marks">05 Marks</span><span class="tag tag-co">CO1</span><span class="tag tag-bl">BL3</span></div>
+  </div>
+  <div class="q-body">
+    <div class="question-text">
+      <strong>Question:</strong> Design regular expression that represents all strings over alphabet Σ={a,b} such that every accepted string w starts with substring s='abb'.
+    </div>
+
+    <div class="ans-section">
+      <div class="ans-title">Analysis</div>
+      <p class="ans-text">The string must:</p>
+      <ul class="bullets">
+        <li>Start with exactly <b>'a'</b>, then <b>'b'</b>, then <b>'b'</b> (the prefix "abb" is mandatory)</li>
+        <li>After "abb", the string can have <b>any</b> combination of a's and b's (including nothing)</li>
+      </ul>
+    </div>
+
+    <div class="ans-section">
+      <div class="ans-title">Regular Expression</div>
+      <div class="formula"><span class="val">RE = abb(a|b)*</span>
+
+<span class="comment">Breakdown:</span>
+  a        <span class="comment">→ literal 'a' (first character)</span>
+  b        <span class="comment">→ literal 'b' (second character)</span>
+  b        <span class="comment">→ literal 'b' (third character)</span>
+  (a|b)*   <span class="comment">→ zero or more of any symbol from {a,b}</span>
+
+<span class="comment">Accepted strings: "abb", "abba", "abbb", "abbab", "abbbaab", ...</span>
+<span class="comment">Rejected: "ab", "bab", "ba", "aab", "ba" (don't start with "abb")</span></div>
+    </div>
+
+    <div class="ans-section">
+      <div class="ans-title">DFA for this Regular Expression</div>
+      <div class="diagram-box">
+        <svg width="520" height="170" viewBox="0 0 520 170">
+          <defs><marker id="rh" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#1a1a2e"/></marker></defs>
+          <!-- start -->
+          <line x1="10" y1="85" x2="48" y2="85" stroke="#1a1a2e" stroke-width="2" marker-end="url(#rh)"/>
+          <!-- q0 -->
+          <circle cx="78" cy="85" r="26" fill="#eef4ff" stroke="#1a56db" stroke-width="2"/>
+          <text x="78" y="91" font-family="'JetBrains Mono'" font-size="11" text-anchor="middle" fill="#1a56db" font-weight="700">q₀</text>
+          <!-- q1 -->
+          <circle cx="200" cy="85" r="26" fill="#fff9ee" stroke="#e67e22" stroke-width="2"/>
+          <text x="200" y="91" font-family="'JetBrains Mono'" font-size="11" text-anchor="middle" fill="#e67e22" font-weight="700">q₁</text>
+          <!-- q2 -->
+          <circle cx="320" cy="85" r="26" fill="#f5f0ff" stroke="#5b2d8e" stroke-width="2"/>
+          <text x="320" y="91" font-family="'JetBrains Mono'" font-size="11" text-anchor="middle" fill="#5b2d8e" font-weight="700">q₂</text>
+          <!-- q3 accept -->
+          <circle cx="440" cy="85" r="26" fill="#eefaf4" stroke="#1a7a4a" stroke-width="2"/>
+          <circle cx="440" cy="85" r="20" fill="none" stroke="#1a7a4a" stroke-width="1.5"/>
+          <text x="440" y="91" font-family="'JetBrains Mono'" font-size="11" text-anchor="middle" fill="#1a7a4a" font-weight="700">q₃</text>
+          <!-- qdead -->
+          <circle cx="200" cy="150" r="22" fill="#fef2f0" stroke="#c0392b" stroke-width="2"/>
+          <text x="200" y="156" font-family="'JetBrains Mono'" font-size="10" text-anchor="middle" fill="#c0392b" font-weight="700">qd</text>
+          <text x="130" y="153" font-family="'JetBrains Mono'" font-size="9" fill="#c0392b">dead/trap</text>
+          <!-- transitions -->
+          <line x1="104" y1="85" x2="172" y2="85" stroke="#1a56db" stroke-width="1.8" marker-end="url(#rh)"/>
+          <text x="138" y="75" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="700">a</text>
+          <line x1="226" y1="85" x2="292" y2="85" stroke="#e67e22" stroke-width="1.8" marker-end="url(#rh)"/>
+          <text x="259" y="75" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="700">b</text>
+          <line x1="346" y1="85" x2="412" y2="85" stroke="#5b2d8e" stroke-width="1.8" marker-end="url(#rh)"/>
+          <text x="379" y="75" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="700">b</text>
+          <!-- q3 self-loop -->
+          <path d="M425,59 C408,22 474,22 456,59" fill="none" stroke="#1a7a4a" stroke-width="1.8" marker-end="url(#rh)"/>
+          <text x="441" y="18" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="700">a,b</text>
+          <!-- q0→dead on b -->
+          <line x1="78" y1="111" x2="185" y2="140" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4" marker-end="url(#rh)"/>
+          <text x="118" y="130" font-family="'JetBrains Mono'" font-size="10" fill="#c0392b">b</text>
+          <!-- q1→dead on a -->
+          <line x1="200" y1="111" x2="200" y2="126" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4" marker-end="url(#rh)"/>
+          <text x="208" y="122" font-family="'JetBrains Mono'" font-size="10" fill="#c0392b">a</text>
+        </svg>
+        <div class="diagram-caption">Figure 2.1 — DFA for abb(a|b)*. States q₀→q₁→q₂→q₃(accept). qd = dead state for wrong input.</div>
+      </div>
+      <div class="note-green"><b>Conclusion:</b> RE = <b>abb(a|b)*</b> represents all strings starting with "abb" over {a,b}.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+  Q2(b) — Closure & Decision Properties
+════════════════════════════════════ -->
+<div class="q-block" id="q2b">
+  <div class="q-header">
+    <h2>Q 2(b) — Closure & Decision Properties of Regular Languages</h2>
+    <div class="meta"><span class="tag tag-marks">05 Marks</span><span class="tag tag-co">CO1</span><span class="tag tag-bl">BL1,2</span></div>
+  </div>
+  <div class="q-body">
+    <div class="question-text">
+      <strong>Question:</strong> List closure properties of regular languages. Explain decision properties of regular languages.
+    </div>
+
+    <div class="ans-section">
+      <div class="ans-title">Part A — Closure Properties of Regular Languages</div>
+      <p class="ans-text">A class is <b>closed</b> under an operation if applying that operation to languages in the class always yields a language in the same class. Regular languages are closed under:</p>
+      <table>
+        <tr><th>#</th><th>Operation</th><th>Definition</th><th>Proof Method</th></tr>
+        <tr><td>1</td><td><b>Union</b></td><td>L₁ ∪ L₂ is regular</td><td>Build product DFA with accept = q₁∈F₁ OR q₂∈F₂</td></tr>
+        <tr><td>2</td><td><b>Intersection</b></td><td>L₁ ∩ L₂ is regular</td><td>Build product DFA with accept = q₁∈F₁ AND q₂∈F₂</td></tr>
+        <tr><td>3</td><td><b>Complement</b></td><td>L̄ (Σ* − L) is regular</td><td>Swap accept/non-accept states in DFA</td></tr>
+        <tr><td>4</td><td><b>Concatenation</b></td><td>L₁·L₂ is regular</td><td>NFA: ε-transition from accept of L₁ to start of L₂</td></tr>
+        <tr><td>5</td><td><b>Kleene Star</b></td><td>L* is regular</td><td>NFA: ε-transition from accept back to start + new start</td></tr>
+        <tr><td>6</td><td><b>Reversal</b></td><td>Lᴿ is regular</td><td>Reverse all arrows, swap start/accept in DFA</td></tr>
+        <tr><td>7</td><td><b>Difference</b></td><td>L₁ − L₂ is regular</td><td>L₁ − L₂ = L₁ ∩ L̄₂ (both closed)</td></tr>
+        <tr><td>8</td><td><b>Homomorphism</b></td><td>h(L) is regular</td><td>Apply h to RE to get new RE</td></tr>
+      </table>
+      <div class="note-red"><b>NOT closed under:</b> Infinite union (∪ of infinitely many RLs may not be RL) · Infinite intersection</div>
+    </div>
+
+    <div class="sep"></div>
+
+    <div class="ans-section">
+      <div class="ans-title">Part B — Decision Properties of Regular Languages</div>
+      <p class="ans-text">A property is <b>decidable</b> if an algorithm always terminates with YES or NO. All the following are decidable for regular languages:</p>
+      <table>
+        <tr><th>Property</th><th>Question</th><th>Algorithm</th><th>Complexity</th></tr>
+        <tr><td><b>Membership</b></td><td>Is string w ∈ L(M)?</td><td>Simulate DFA M on w; accept if end state ∈ F</td><td>O(|w|)</td></tr>
+        <tr><td><b>Emptiness</b></td><td>Is L(M) = ∅?</td><td>BFS/DFS from q₀; check if any accept state is reachable</td><td>O(|Q|+|δ|)</td></tr>
+        <tr><td><b>Finiteness</b></td><td>Is L(M) finite?</td><td>Check if any cycle exists on path from q₀ to an accept state</td><td>O(|Q|²)</td></tr>
+        <tr><td><b>Infiniteness</b></td><td>Is L(M) infinite?</td><td>If |w|≥p string exists → infinite (Pumping Lemma)</td><td>Polynomial</td></tr>
+        <tr><td><b>Equivalence</b></td><td>Is L(M₁) = L(M₂)?</td><td>Minimize both DFAs; check isomorphism (table-filling)</td><td>O(n log n)</td></tr>
+        <tr><td><b>Containment</b></td><td>Is L₁ ⊆ L₂?</td><td>Check L₁ ∩ L̄₂ = ∅</td><td>Polynomial</td></tr>
+        <tr><td><b>Universality</b></td><td>Is L = Σ*?</td><td>Check complement is empty</td><td>Polynomial</td></tr>
+      </table>
+      <div class="note-green"><b>Key Point:</b> ALL these properties are decidable for regular languages. This is a major advantage of regular languages over context-free or Turing-recognizable languages.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+  Q3(a) — RE from Grammar + Derivation Tree
+════════════════════════════════════ -->
+<div class="q-block" id="q3a">
+  <div class="q-header">
+    <h2>Q 3(a) — Regular Expression from Regular Grammar with Derivation Tree</h2>
+    <div class="meta"><span class="tag tag-marks">05 Marks</span><span class="tag tag-co">CO3</span><span class="tag tag-bl">BL3</span></div>
+  </div>
+  <div class="q-body">
+    <div class="question-text">
+      <strong>Question:</strong> Design regular expression for given regular grammar with the help of derivation tree.<br>
+      i) S → 0011S | 01 | 10
+    </div>
+
+    <div class="ans-section">
+      <div class="ans-title">Analysis of Productions</div>
+      <ul class="bullets">
+        <li><b>S → 01</b> : base case — generates terminal string "01"</li>
+        <li><b>S → 10</b> : base case — generates terminal string "10"</li>
+        <li><b>S → 0011S</b> : recursive — prepends "0011" and recurses on S</li>
+      </ul>
+      <p class="ans-text">So S generates: "01", "10", "0011·01", "0011·10", "0011·0011·01", "0011·0011·10", ...</p>
+    </div>
+
+    <div class="ans-section">
+      <div class="ans-title">Regular Expression</div>
+      <div class="formula"><span class="val">RE = (0011)* (01 | 10)</span>
+
+<span class="comment">Explanation:</span>
+  (0011)*   <span class="comment">→ zero or more repetitions of "0011" (from recursive rule)</span>
+  (01|10)   <span class="comment">→ exactly one of "01" or "10" at the end (base cases)</span>
+
+<span class="comment">Generated strings:</span>
+  ε rep  : "01", "10"
+  1 rep  : "001101", "001110"
+  2 rep  : "0011001101", "0011001110"
+  n rep  : (0011)ⁿ followed by "01" or "10"</div>
+    </div>
+
+    <!-- Derivation Tree -->
+    <div class="ans-section">
+      <div class="ans-title">Derivation Tree for "001101" (S → 0011S → 001101)</div>
+      <div class="diagram-box">
+        <svg width="420" height="280" viewBox="0 0 420 280">
+          <!-- Root S -->
+          <circle cx="210" cy="28" r="20" fill="#f5f0ff" stroke="#5b2d8e" stroke-width="2"/>
+          <text x="210" y="34" font-family="'JetBrains Mono'" font-size="14" text-anchor="middle" font-weight="700" fill="#5b2d8e">S</text>
+          <!-- Label: S→0011S -->
+          <text x="310" y="32" font-family="'JetBrains Mono'" font-size="10" fill="#888">S → 0011S</text>
+
+          <!-- Lines to 0,0,1,1,S -->
+          <line x1="196" y1="46" x2="70" y2="100" stroke="#999" stroke-width="1.5"/>
+          <line x1="200" y1="47" x2="130" y2="100" stroke="#999" stroke-width="1.5"/>
+          <line x1="206" y1="47" x2="190" y2="100" stroke="#999" stroke-width="1.5"/>
+          <line x1="214" y1="47" x2="250" y2="100" stroke="#999" stroke-width="1.5"/>
+          <line x1="222" y1="47" x2="320" y2="100" stroke="#5b2d8e" stroke-width="2"/>
+
+          <!-- terminals 0,0,1,1 -->
+          <circle cx="70" cy="118" r="16" fill="#fff9ee" stroke="#e67e22" stroke-width="1.5"/>
+          <text x="70" y="124" font-family="'JetBrains Mono'" font-size="14" text-anchor="middle" fill="#e67e22" font-weight="700">0</text>
+          <circle cx="130" cy="118" r="16" fill="#fff9ee" stroke="#e67e22" stroke-width="1.5"/>
+          <text x="130" y="124" font-family="'JetBrains Mono'" font-size="14" text-anchor="middle" fill="#e67e22" font-weight="700">0</text>
+          <circle cx="190" cy="118" r="16" fill="#fff9ee" stroke="#e67e22" stroke-width="1.5"/>
+          <text x="190" y="124" font-family="'JetBrains Mono'" font-size="14" text-anchor="middle" fill="#e67e22" font-weight="700">1</text>
+          <circle cx="250" cy="118" r="16" fill="#fff9ee" stroke="#e67e22" stroke-width="1.5"/>
+          <text x="250" y="124" font-family="'JetBrains Mono'" font-size="14" text-anchor="middle" fill="#e67e22" font-weight="700">1</text>
+          <!-- S child -->
+          <circle cx="320" cy="118" r="20" fill="#f5f0ff" stroke="#5b2d8e" stroke-width="2"/>
+          <text x="320" y="124" font-family="'JetBrains Mono'" font-size="14" text-anchor="middle" font-weight="700" fill="#5b2d8e">S</text>
+          <!-- Label: S→01 -->
+          <text x="355" y="118" font-family="'JetBrains Mono'" font-size="10" fill="#888">S → 01</text>
+
+          <!-- S child lines to 0,1 -->
+          <line x1="308" y1="136" x2="275" y2="185" stroke="#999" stroke-width="1.5"/>
+          <line x1="330" y1="136" x2="345" y2="185" stroke="#999" stroke-width="1.5"/>
+
+          <!-- terminals 0,1 -->
+          <circle cx="275" cy="200" r="16" fill="#eefaf4" stroke="#1a7a4a" stroke-width="1.5"/>
+          <text x="275" y="206" font-family="'JetBrains Mono'" font-size="14" text-anchor="middle" fill="#1a7a4a" font-weight="700">0</text>
+          <circle cx="345" cy="200" r="16" fill="#eefaf4" stroke="#1a7a4a" stroke-width="1.5"/>
+          <text x="345" y="206" font-family="'JetBrains Mono'" font-size="14" text-anchor="middle" fill="#1a7a4a" font-weight="700">1</text>
+
+          <!-- Yield label -->
+          <text x="210" y="260" font-family="'JetBrains Mono'" font-size="10" text-anchor="middle" fill="#5b2d8e" font-weight="700">Yield: 0  0  1  1  0  1</text>
+          <text x="210" y="276" font-family="'JetBrains Mono'" font-size="10" text-anchor="middle" fill="#888">= "001101" ✓</text>
+        </svg>
+        <div class="diagram-caption">Figure 3.1 — Derivation Tree for "001101" using S → 0011S → 0011·01</div>
+      </div>
+    </div>
+    <div class="note-green"><b>Final Answer: RE = (0011)*(01 | 10)</b><br>This RE generates all strings in L(G). The derivation tree confirms S →* "001101" through one recursive step.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+  Q3(b) — Ambiguous & Unambiguous Grammar
+════════════════════════════════════ -->
+<div class="q-block" id="q3b">
+  <div class="q-header">
+    <h2>Q 3(b) — Ambiguous and Unambiguous Grammar</h2>
+    <div class="meta"><span class="tag tag-marks">05 Marks</span><span class="tag tag-co">CO3</span><span class="tag tag-bl">BL1</span></div>
+  </div>
+  <div class="q-body">
+    <div class="question-text"><strong>Question:</strong> Explain the terms: i) Ambiguous grammar  ii) Unambiguous grammar</div>
+
+    <div class="ans-section">
+      <div class="ans-title">i) Ambiguous Grammar</div>
+      <div class="def-box">
+        <div class="label">DEFINITION</div>
+        A context-free grammar G is said to be <b>ambiguous</b> if there exists at least one string w ∈ L(G) that has <b>more than one distinct leftmost derivation</b> (equivalently, more than one parse tree).
+      </div>
+      <h4 style="margin:12px 0 6px;font-family:'Playfair Display',serif;color:var(--red);">Classic Example: Arithmetic Expression Grammar</h4>
+      <div class="formula"><span class="kw">G:</span>  E → E + E | E * E | id</div>
+      <p class="ans-text">Consider string <b>"id + id * id"</b>. It has TWO parse trees:</p>
+      <div class="grid2">
+        <div class="diagram-box">
+          <svg width="200" height="180" viewBox="0 0 200 180">
+            <!-- Tree 1: (id+id)*id -->
+            <text x="100" y="14" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="700">Parse Tree 1: (id+id)*id</text>
+            <circle cx="100" cy="32" r="13" fill="#fef2f0" stroke="#c0392b" stroke-width="1.5"/>
+            <text x="100" y="37" font-family="'JetBrains Mono'" font-size="11" text-anchor="middle" fill="#c0392b" font-weight="700">E</text>
+            <line x1="87" y1="42" x2="55" y2="65" stroke="#999" stroke-width="1.2"/>
+            <line x1="100" y1="45" x2="100" y2="65" stroke="#999" stroke-width="1.2"/>
+            <line x1="113" y1="42" x2="155" y2="65" stroke="#999" stroke-width="1.2"/>
+            <circle cx="55" cy="78" r="12" fill="#fef2f0" stroke="#c0392b" stroke-width="1.5"/>
+            <text x="55" y="83" font-family="'JetBrains Mono'" font-size="10" text-anchor="middle" fill="#c0392b">E</text>
+            <text x="100" y="80" font-family="'JetBrains Mono'" font-size="11" text-anchor="middle" fill="#c0392b" font-weight="700">*</text>
+            <circle cx="152" cy="78" r="12" fill="#fff9ee" stroke="#e67e22" stroke-width="1.5"/>
+            <text x="152" y="83" font-family="'JetBrains Mono'" font-size="10" text-anchor="middle" fill="#e67e22">E</text>
+            <line x1="43" y1="89" x2="22" y2="115" stroke="#999" stroke-width="1.2"/>
+            <line x1="56" y1="90" x2="56" y2="115" stroke="#999" stroke-width="1.2"/>
+            <line x1="68" y1="89" x2="89" y2="115" stroke="#999" stroke-width="1.2"/>
+            <text x="22" y="128" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#1a56db">id</text>
+            <text x="56" y="128" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#c0392b">+</text>
+            <text x="89" y="128" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#1a56db">id</text>
+            <text x="152" y="128" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#1a56db">id</text>
+            <line x1="152" y1="90" x2="152" y2="118" stroke="#999" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="diagram-box">
+          <svg width="200" height="180" viewBox="0 0 200 180">
+            <!-- Tree 2: id+(id*id) -->
+            <text x="100" y="14" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#1a7a4a" font-weight="700">Parse Tree 2: id+(id*id)</text>
+            <circle cx="100" cy="32" r="13" fill="#eefaf4" stroke="#1a7a4a" stroke-width="1.5"/>
+            <text x="100" y="37" font-family="'JetBrains Mono'" font-size="11" text-anchor="middle" fill="#1a7a4a" font-weight="700">E</text>
+            <line x1="87" y1="42" x2="45" y2="65" stroke="#999" stroke-width="1.2"/>
+            <line x1="100" y1="45" x2="100" y2="65" stroke="#999" stroke-width="1.2"/>
+            <line x1="113" y1="42" x2="155" y2="65" stroke="#999" stroke-width="1.2"/>
+            <circle cx="45" cy="78" r="12" fill="#fff9ee" stroke="#e67e22" stroke-width="1.5"/>
+            <text x="45" y="83" font-family="'JetBrains Mono'" font-size="10" text-anchor="middle" fill="#e67e22">E</text>
+            <text x="100" y="80" font-family="'JetBrains Mono'" font-size="11" text-anchor="middle" fill="#1a7a4a" font-weight="700">+</text>
+            <circle cx="155" cy="78" r="12" fill="#eefaf4" stroke="#1a7a4a" stroke-width="1.5"/>
+            <text x="155" y="83" font-family="'JetBrains Mono'" font-size="10" text-anchor="middle" fill="#1a7a4a">E</text>
+            <text x="45" y="128" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#1a56db">id</text>
+            <line x1="45" y1="90" x2="45" y2="118" stroke="#999" stroke-width="1.2"/>
+            <line x1="143" y1="89" x2="118" y2="115" stroke="#999" stroke-width="1.2"/>
+            <line x1="155" y1="90" x2="155" y2="115" stroke="#999" stroke-width="1.2"/>
+            <line x1="167" y1="89" x2="185" y2="115" stroke="#999" stroke-width="1.2"/>
+            <text x="118" y="128" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#1a56db">id</text>
+            <text x="155" y="128" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#c0392b">*</text>
+            <text x="185" y="128" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#1a56db">id</text>
+          </svg>
+        </div>
+      </div>
+      <div class="note-red">Two different parse trees for same string → Grammar is <b>AMBIGUOUS</b>. Different trees give different meanings (one says + has higher precedence, other says * has higher).</div>
+    </div>
+
+    <div class="sep"></div>
+
+    <div class="ans-section">
+      <div class="ans-title">ii) Unambiguous Grammar</div>
+      <div class="def-box">
+        <div class="label">DEFINITION</div>
+        A context-free grammar G is <b>unambiguous</b> if every string w ∈ L(G) has <b>exactly one</b> leftmost derivation (exactly one parse tree).
+      </div>
+      <h4 style="margin:12px 0 6px;font-family:'Playfair Display',serif;color:var(--green);">Fix: Enforce Operator Precedence</h4>
+      <div class="formula"><span class="kw">Unambiguous Grammar:</span>
+  E → E + T | T        <span class="comment">+ has lower precedence (evaluated last)</span>
+  T → T * F | F        <span class="comment">* has higher precedence</span>
+  F → id | (E)         <span class="comment">base: id or parenthesized expression</span></div>
+      <div class="note-green">Now "id + id * id" has only ONE parse tree: id + (id * id) ✓<br>
+      The grammar enforces that * binds more tightly than +.</div>
+      <table style="margin-top:12px">
+        <tr><th>Ambiguous</th><th>Unambiguous</th></tr>
+        <tr><td>≥1 parse tree for some string</td><td>Exactly 1 parse tree for every string</td></tr>
+        <tr><td>E → E+E | E*E | id</td><td>E → E+T | T, T → T*F | F, F → id | (E)</td></tr>
+        <tr><td>Multiple meanings</td><td>Single, definite meaning</td></tr>
+        <tr><td>Bad for compilers</td><td>Required for compiler design</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+  Q4(a) — Pushdown Automata
+════════════════════════════════════ -->
+<div class="q-block" id="q4a">
+  <div class="q-header">
+    <h2>Q 4(a) — Pushdown Automata</h2>
+    <div class="meta"><span class="tag tag-marks">05 Marks</span><span class="tag tag-co">CO2</span><span class="tag tag-bl">BL2</span></div>
+  </div>
+  <div class="q-body">
+    <div class="question-text"><strong>Question:</strong> What is pushdown automata? Explain it with the help of block diagram.</div>
+
+    <div class="ans-section">
+      <div class="ans-title">Definition</div>
+      <div class="def-box">
+        <div class="label">PUSHDOWN AUTOMATON (PDA)</div>
+        A <b>Pushdown Automaton</b> is a finite automaton augmented with a <b>stack</b> (an unbounded, last-in-first-out memory). The stack allows PDA to recognize <b>Context-Free Languages</b> (like aⁿbⁿ) which a DFA/NFA cannot.
+      </div>
+      <div class="formula"><span class="kw">PDA</span> = (Q, Σ, Γ, δ, q₀, Z₀, F)
+
+  Q   = finite set of states
+  Σ   = input alphabet (input symbols)
+  Γ   = stack alphabet (symbols pushed/popped on stack)
+  δ   = Q × (Σ ∪ {ε}) × Γ → 2^(Q × Γ*)  <span class="comment">(transition function)</span>
+  q₀  = initial state
+  Z₀  = initial stack symbol (bottom-of-stack marker)
+  F   = set of final/accept states</div>
+    </div>
+
+    <!-- PDA Block Diagram -->
+    <div class="ans-section">
+      <div class="ans-title">Block Diagram of PDA</div>
+      <div class="diagram-box">
+        <svg width="560" height="310" viewBox="0 0 560 310">
+          <defs><marker id="ph" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#1a1a2e"/></marker></defs>
+
+          <!-- Input tape -->
+          <rect x="20" y="18" width="520" height="46" rx="5" fill="#eef4ff" stroke="#1a56db" stroke-width="1.5"/>
+          <text x="50" y="30" font-family="'JetBrains Mono'" font-size="9" fill="#1a56db" letter-spacing="1">INPUT TAPE (read only, left to right)</text>
+          <!-- cells -->
+          <rect x="20" y="30" width="50" height="34" fill="white" stroke="#1a56db" stroke-width="1"/>
+          <text x="45" y="52" font-family="'JetBrains Mono'" font-size="15" text-anchor="middle" fill="#888">…</text>
+          <rect x="70" y="30" width="46" height="34" fill="#fff3cd" stroke="#e67e22" stroke-width="2"/>
+          <text x="93" y="53" font-family="'JetBrains Mono'" font-size="16" text-anchor="middle" fill="#c0392b" font-weight="700">a</text>
+          <rect x="116" y="30" width="46" height="34" fill="white" stroke="#1a56db" stroke-width="1"/>
+          <text x="139" y="53" font-family="'JetBrains Mono'" font-size="16" text-anchor="middle" fill="#555">a</text>
+          <rect x="162" y="30" width="46" height="34" fill="white" stroke="#1a56db" stroke-width="1"/>
+          <text x="185" y="53" font-family="'JetBrains Mono'" font-size="16" text-anchor="middle" fill="#555">b</text>
+          <rect x="208" y="30" width="46" height="34" fill="white" stroke="#1a56db" stroke-width="1"/>
+          <text x="231" y="53" font-family="'JetBrains Mono'" font-size="16" text-anchor="middle" fill="#555">b</text>
+          <rect x="254" y="30" width="46" height="34" fill="white" stroke="#1a56db" stroke-width="1"/>
+          <text x="277" y="53" font-family="'JetBrains Mono'" font-size="15" text-anchor="middle" fill="#888">…</text>
+          <!-- read head -->
+          <polygon points="93,64 80,88 106,88" fill="#e67e22"/>
+          <text x="93" y="104" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#e67e22" font-weight="700">READ HEAD</text>
+
+          <!-- Finite Control Box -->
+          <rect x="120" y="120" width="240" height="90" rx="8" fill="#f5f0ff" stroke="#5b2d8e" stroke-width="2"/>
+          <text x="240" y="148" font-family="'Playfair Display'" font-size="14" text-anchor="middle" font-weight="700" fill="#5b2d8e">FINITE CONTROL</text>
+          <text x="240" y="167" font-family="'JetBrains Mono'" font-size="10" text-anchor="middle" fill="#555">States + Transition Function δ</text>
+          <text x="240" y="184" font-family="'JetBrains Mono'" font-size="11" text-anchor="middle" fill="#e67e22" font-weight="600">Current State: q₀</text>
+          <text x="240" y="200" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#888">δ(q, a, X) = {(q', γ)}</text>
+
+          <!-- Arrow: read head → control -->
+          <line x1="160" y1="110" x2="200" y2="120" stroke="#e67e22" stroke-width="1.8" stroke-dasharray="5" marker-end="url(#ph)"/>
+
+          <!-- STACK -->
+          <rect x="400" y="115" width="80" height="180" rx="4" fill="#eefaf4" stroke="#1a7a4a" stroke-width="2"/>
+          <text x="440" y="135" font-family="'JetBrains Mono'" font-size="10" text-anchor="middle" fill="#1a7a4a" font-weight="700">STACK</text>
+          <rect x="405" y="142" width="70" height="30" fill="white" stroke="#1a7a4a" stroke-width="1"/>
+          <text x="440" y="162" font-family="'JetBrains Mono'" font-size="13" text-anchor="middle" fill="#c0392b" font-weight="700">A ← TOP</text>
+          <rect x="405" y="172" width="70" height="30" fill="white" stroke="#1a7a4a" stroke-width="1"/>
+          <text x="440" y="192" font-family="'JetBrains Mono'" font-size="13" text-anchor="middle" fill="#555">A</text>
+          <rect x="405" y="202" width="70" height="30" fill="white" stroke="#1a7a4a" stroke-width="1"/>
+          <text x="440" y="222" font-family="'JetBrains Mono'" font-size="13" text-anchor="middle" fill="#555">Z₀</text>
+          <text x="440" y="262" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#1a7a4a">BOTTOM</text>
+          <text x="440" y="284" font-family="'JetBrains Mono'" font-size="8" text-anchor="middle" fill="#888">(push/pop)</text>
+
+          <!-- Arrow: control → stack -->
+          <line x1="360" y1="165" x2="398" y2="165" stroke="#1a7a4a" stroke-width="2" marker-end="url(#ph)"/>
+          <text x="376" y="157" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#1a7a4a">push/pop</text>
+
+          <!-- Accept modes -->
+          <rect x="20" y="245" width="200" height="55" rx="6" fill="#fff9ee" stroke="#e67e22" stroke-width="1.5"/>
+          <text x="120" y="265" font-family="'JetBrains Mono'" font-size="10" text-anchor="middle" fill="#e67e22" font-weight="700">ACCEPTANCE MODES:</text>
+          <text x="120" y="283" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#555">① Final state: q ∈ F</text>
+          <text x="120" y="296" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#555">② Empty stack: Γ = ∅</text>
+        </svg>
+        <div class="diagram-caption">Figure 4.1 — PDA Block Diagram: Input Tape + Finite Control + Stack (LIFO)</div>
+      </div>
+    </div>
+
+    <div class="ans-section">
+      <div class="ans-title">How PDA Works (Transition Example)</div>
+      <div class="formula">δ(q₀, a, Z₀) = {(q₁, AZ₀)}
+
+<span class="comment">Meaning: In state q₀, reading 'a' from input, with Z₀ on stack top:</span>
+<span class="comment">→ Move to state q₁</span>
+<span class="comment">→ Replace Z₀ with AZ₀ (push A onto stack)</span></div>
+      <div class="note-green">PDA recognizes exactly the <b>Context-Free Languages</b>. Every CFL has a PDA and vice versa. It is strictly more powerful than DFA/NFA.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+  Q4(b) — Decision Properties of CFL
+════════════════════════════════════ -->
+<div class="q-block" id="q4b">
+  <div class="q-header">
+    <h2>Q 4(b) — Decision Properties of CFL</h2>
+    <div class="meta"><span class="tag tag-marks">05 Marks</span><span class="tag tag-co">CO3</span><span class="tag tag-bl">BL1,3</span></div>
+  </div>
+  <div class="q-body">
+    <div class="question-text"><strong>Question:</strong> List decision properties of context free language (CFL). Identify whether the CFG generates empty or finite language? Justify it. i) S→aAB/Aa, A→a</div>
+
+    <div class="ans-section">
+      <div class="ans-title">Decision Properties of CFL</div>
+      <table>
+        <tr><th>Property</th><th>Decidable?</th><th>Method / Algorithm</th></tr>
+        <tr><td><b>Membership</b>: w ∈ L(G)?</td><td class="accept-cell">YES ✓</td><td>CYK (Cocke-Younger-Kasami) Algorithm — O(n³)</td></tr>
+        <tr><td><b>Emptiness</b>: L(G) = ∅?</td><td class="accept-cell">YES ✓</td><td>Check if S can generate any terminal string</td></tr>
+        <tr><td><b>Finiteness</b>: Is L(G) finite?</td><td class="accept-cell">YES ✓</td><td>Check for cyclic derivations in simplified grammar</td></tr>
+        <tr><td><b>Membership of ε</b>: ε ∈ L(G)?</td><td class="accept-cell">YES ✓</td><td>Check if S is nullable</td></tr>
+        <tr><td><b>Equivalence</b>: L(G₁) = L(G₂)?</td><td class="reject-cell">NO ✗</td><td>Undecidable (proved by reduction)</td></tr>
+        <tr><td><b>Ambiguity</b>: Is G ambiguous?</td><td class="reject-cell">NO ✗</td><td>Undecidable</td></tr>
+        <tr><td><b>Is L(G) regular?</b></td><td class="reject-cell">NO ✗</td><td>Undecidable</td></tr>
+        <tr><td><b>Intersection</b>: L(G₁)∩L(G₂) = ∅?</td><td class="reject-cell">NO ✗</td><td>Undecidable</td></tr>
+      </table>
+    </div>
+
+    <div class="ans-section">
+      <div class="ans-title">Identify: S → aAB | Aa, A → a (Empty or Finite?)</div>
+      <div class="note-blue"><b>Given productions:</b> S → aAB | Aa, A → a</div>
+      <ol class="steps">
+        <li><b>Check if A generates a terminal string:</b> A → a ✓ (A generates "a")</li>
+        <li><b>Check S → Aa:</b> S → Aa → aa ✓ (generates "aa")</li>
+        <li><b>Check S → aAB:</b> A → a is fine. But <b>B has no production rule defined!</b><br>B cannot generate any terminal string → this path is <b>dead (generates nothing)</b></li>
+        <li><b>Only valid derivation:</b> S → Aa → aa</li>
+      </ol>
+      <div class="note-green">
+        <b>Conclusion: The language is FINITE</b><br>
+        L(G) = {"aa"} — only one string.<br>
+        It is NOT empty (L ≠ ∅) and NOT infinite. It is finite with exactly one string "aa".
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+  Q4(c) — Closure Properties of CFL
+════════════════════════════════════ -->
+<div class="q-block" id="q4c">
+  <div class="q-header">
+    <h2>Q 4(c) — Closure Properties of CFL</h2>
+    <div class="meta"><span class="tag tag-marks">05 Marks</span><span class="tag tag-co">CO3</span><span class="tag tag-bl">BL1</span></div>
+  </div>
+  <div class="q-body">
+    <div class="question-text"><strong>Question:</strong> List closure properties of CFL.</div>
+
+    <div class="grid2">
+      <div class="ans-section">
+        <div class="ans-title" style="color:var(--green)">✓ CFL IS Closed Under</div>
+        <table>
+          <tr><th>Operation</th><th>Result</th></tr>
+          <tr><td><b>Union</b>: L₁ ∪ L₂</td><td class="accept-cell">CFL ✓</td></tr>
+          <tr><td><b>Concatenation</b>: L₁·L₂</td><td class="accept-cell">CFL ✓</td></tr>
+          <tr><td><b>Kleene Star</b>: L*</td><td class="accept-cell">CFL ✓</td></tr>
+          <tr><td><b>Kleene Plus</b>: L⁺</td><td class="accept-cell">CFL ✓</td></tr>
+          <tr><td><b>Reversal</b>: Lᴿ</td><td class="accept-cell">CFL ✓</td></tr>
+          <tr><td><b>Homomorphism</b>: h(L)</td><td class="accept-cell">CFL ✓</td></tr>
+          <tr><td><b>Substitution</b></td><td class="accept-cell">CFL ✓</td></tr>
+          <tr><td><b>Inverse Homomorphism</b></td><td class="accept-cell">CFL ✓</td></tr>
+        </table>
+      </div>
+      <div class="ans-section">
+        <div class="ans-title" style="color:var(--red)">✗ CFL is NOT Closed Under</div>
+        <table>
+          <tr><th>Operation</th><th>Result</th></tr>
+          <tr><td><b>Intersection</b>: L₁ ∩ L₂</td><td class="reject-cell">Not CFL ✗</td></tr>
+          <tr><td><b>Complement</b>: L̄ = Σ*−L</td><td class="reject-cell">Not CFL ✗</td></tr>
+          <tr><td><b>Difference</b>: L₁ − L₂</td><td class="reject-cell">Not CFL ✗</td></tr>
+        </table>
+        <div class="note-red" style="margin-top:10px"><b>Proof (Intersection):</b><br>
+        L₁ = {aⁿbⁿcⁿ | n≥0} is NOT a CFL.<br>
+        But L₁ = {aⁿbⁿc* | n≥0} ∩ {a*bⁿcⁿ | n≥0}<br>
+        Both are CFLs but their intersection is not!</div>
+      </div>
+    </div>
+    <div class="note-green"><b>Special Important Rule:</b> CFL ∩ Regular Language = CFL (always CFL!) ✓<br>
+    This is because we can run the DFA of the regular language "in parallel" with the PDA.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+  Q5(a) — Formal Definition of TM
+════════════════════════════════════ -->
+<div class="q-block" id="q5a">
+  <div class="q-header">
+    <h2>Q 5(a) — Formal Definition of Turing Machine</h2>
+    <div class="meta"><span class="tag tag-marks">05 Marks</span><span class="tag tag-co">CO4</span><span class="tag tag-bl">BL1</span></div>
+  </div>
+  <div class="q-body">
+    <div class="question-text"><strong>Question:</strong> Write the formal definition of Turing machine.</div>
+
+    <div class="ans-section">
+      <div class="ans-title">Formal Definition</div>
+      <div class="def-box">
+        <div class="label">TURING MACHINE — 7-TUPLE</div>
+        A Turing Machine M is defined as M = (Q, Σ, Γ, δ, q₀, B, F)
+      </div>
+      <div class="formula"><span class="kw">M = (Q, Σ, Γ, δ, q₀, B, F)</span>
+
+<span class="val">Q</span>  = finite, non-empty set of <b>states</b>
+<span class="val">Σ</span>  = finite <b>input alphabet</b>  (Σ ⊆ Γ,  B ∉ Σ)
+<span class="val">Γ</span>  = finite <b>tape alphabet</b>  (Γ ⊇ Σ,  B ∈ Γ)
+<span class="val">δ</span>  = <b>transition function</b>:  δ: Q × Γ → Q × Γ × {L, R}
+          <span class="comment">→ (current state, tape symbol) → (next state, write symbol, direction)</span>
+<span class="val">q₀</span> = <b>initial/start state</b>  (q₀ ∈ Q)
+<span class="val">B</span>  = <b>blank symbol</b>  (B ∈ Γ − Σ; represents empty tape cell)
+<span class="val">F</span>  = set of <b>final/accept states</b>  (F ⊆ Q)</div>
+    </div>
+
+    <!-- TM Architecture Diagram -->
+    <div class="ans-section">
+      <div class="ans-title">Architecture of Turing Machine</div>
+      <div class="diagram-box">
+        <svg width="560" height="250" viewBox="0 0 560 250">
+          <defs><marker id="th" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#1a1a2e"/></marker></defs>
+
+          <!-- Infinite tape -->
+          <rect x="10" y="14" width="540" height="48" rx="5" fill="#fef2f0" stroke="#c0392b" stroke-width="2"/>
+          <text x="280" y="26" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#c0392b" letter-spacing="1">INFINITE TAPE — READ AND WRITE — MOVES LEFT OR RIGHT</text>
+          <!-- cells -->
+          <rect x="10" y="26" width="46" height="36" fill="white" stroke="#c0392b" stroke-width="1"/>
+          <text x="33" y="50" font-family="'JetBrains Mono'" font-size="14" text-anchor="middle" fill="#aaa">B</text>
+          <rect x="56" y="26" width="46" height="36" fill="white" stroke="#c0392b" stroke-width="1"/>
+          <text x="79" y="50" font-family="'JetBrains Mono'" font-size="16" text-anchor="middle" fill="#555">a</text>
+          <rect x="102" y="26" width="46" height="36" fill="#fff3cd" stroke="#e67e22" stroke-width="2.5"/>
+          <text x="125" y="50" font-family="'JetBrains Mono'" font-size="16" text-anchor="middle" fill="#c0392b" font-weight="700">a</text>
+          <rect x="148" y="26" width="46" height="36" fill="white" stroke="#c0392b" stroke-width="1"/>
+          <text x="171" y="50" font-family="'JetBrains Mono'" font-size="16" text-anchor="middle" fill="#555">b</text>
+          <rect x="194" y="26" width="46" height="36" fill="white" stroke="#c0392b" stroke-width="1"/>
+          <text x="217" y="50" font-family="'JetBrains Mono'" font-size="16" text-anchor="middle" fill="#555">b</text>
+          <rect x="240" y="26" width="46" height="36" fill="white" stroke="#c0392b" stroke-width="1"/>
+          <text x="263" y="50" font-family="'JetBrains Mono'" font-size="14" text-anchor="middle" fill="#aaa">B</text>
+          <rect x="286" y="26" width="260" height="36" fill="white" stroke="#c0392b" stroke-width="1"/>
+          <text x="416" y="50" font-family="'JetBrains Mono'" font-size="13" text-anchor="middle" fill="#aaa">B  B  B  B  B ... (infinite blanks)</text>
+
+          <!-- Read/Write Head -->
+          <polygon points="125,62 108,90 142,90" fill="#c0392b"/>
+          <rect x="100" y="90" width="50" height="28" rx="4" fill="#c0392b"/>
+          <text x="125" y="108" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="white" font-weight="700">R/W HEAD</text>
+
+          <!-- Left arrow -->
+          <line x1="60" y1="130" x2="98" y2="115" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4" marker-end="url(#th)"/>
+          <text x="42" y="140" font-family="'JetBrains Mono'" font-size="11" fill="#c0392b" font-weight="700">◀ L</text>
+          <!-- Right arrow -->
+          <line x1="152" y1="115" x2="190" y2="130" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4" marker-end="url(#th)"/>
+          <text x="195" y="140" font-family="'JetBrains Mono'" font-size="11" fill="#c0392b" font-weight="700">R ▶</text>
+
+          <!-- Finite Control -->
+          <rect x="160" y="155" width="240" height="80" rx="8" fill="#f5f0ff" stroke="#5b2d8e" stroke-width="2"/>
+          <text x="280" y="178" font-family="'Playfair Display'" font-size="14" text-anchor="middle" font-weight="700" fill="#5b2d8e">FINITE CONTROL</text>
+          <text x="280" y="198" font-family="'JetBrains Mono'" font-size="10" text-anchor="middle" fill="#555">δ: Q × Γ → Q × Γ × {L,R}</text>
+          <text x="280" y="216" font-family="'JetBrains Mono'" font-size="10" text-anchor="middle" fill="#e67e22">Current state, transition rules</text>
+          <text x="280" y="228" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#888">Accept: q ∈ F  |  Reject: no move</text>
+
+          <!-- arrow head→control -->
+          <line x1="125" y1="118" x2="185" y2="155" stroke="#5b2d8e" stroke-width="1.8" marker-end="url(#th)"/>
+        </svg>
+        <div class="diagram-caption">Figure 5.1 — Turing Machine Architecture. R/W head can move Left or Right on infinite tape.</div>
+      </div>
+    </div>
+
+    <div class="ans-section">
+      <div class="ans-title">Operation / Working</div>
+      <ol class="steps">
+        <li>TM starts in state q₀ with input on tape; head at leftmost symbol.</li>
+        <li>At each step: reads symbol under head, applies δ, writes new symbol, moves L or R.</li>
+        <li>If TM reaches a state q ∈ F → <b>ACCEPT</b>.</li>
+        <li>If no transition is defined → <b>REJECT</b> (halt and reject).</li>
+        <li>TM may loop forever (non-halting) on some inputs.</li>
+      </ol>
+      <div class="note-green">TM is the most powerful computation model. A language is <b>Turing Recognizable</b> if some TM accepts it. It is <b>Turing Decidable</b> if some TM always halts on every input.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+  Q5(b) — TM for aⁿbⁿ
+════════════════════════════════════ -->
+<div class="q-block" id="q5b">
+  <div class="q-header">
+    <h2>Q 5(b) — Design Turing Machine for L = {aⁿbⁿ | n≥1}</h2>
+    <div class="meta"><span class="tag tag-marks">05 Marks</span><span class="tag tag-co">CO4</span><span class="tag tag-bl">BL3</span></div>
+  </div>
+  <div class="q-body">
+    <div class="question-text"><strong>Question:</strong> Design a Turing machine for L = {aⁿbⁿ | n≥1}</div>
+
+    <div class="ans-section">
+      <div class="ans-title">Strategy / Algorithm</div>
+      <ol class="steps">
+        <li>Replace leftmost unmatched <b>'a'</b> with <b>'X'</b> (mark it).</li>
+        <li>Move right across a's and Y's to find the leftmost unmatched <b>'b'</b>.</li>
+        <li>Replace that <b>'b'</b> with <b>'Y'</b> (mark it).</li>
+        <li>Move left back to just after the last X.</li>
+        <li>Repeat steps 1–4. When no 'a' remains, check only Y's remain → <b>ACCEPT</b>.</li>
+      </ol>
+      <p class="ans-text"><b>Tape alphabet Γ = {a, b, X, Y, B}</b>; States: q₀(start), q₁(seek b), q₂(go back), q₃(verify), qₐ(accept)</p>
+    </div>
+
+    <div class="ans-section">
+      <div class="ans-title">Transition Table δ(state, symbol) = (next state, write, direction)</div>
+      <table>
+        <tr><th>State</th><th>Read</th><th>Write</th><th>Move</th><th>Next State</th><th>Purpose</th></tr>
+        <tr><td>q₀</td><td>a</td><td>X</td><td>R</td><td>q₁</td><td>Mark 'a' with X, seek matching 'b'</td></tr>
+        <tr><td>q₀</td><td>Y</td><td>Y</td><td>R</td><td>q₃</td><td>All a's matched, verify Y's</td></tr>
+        <tr><td>q₁</td><td>a</td><td>a</td><td>R</td><td>q₁</td><td>Skip over remaining a's</td></tr>
+        <tr><td>q₁</td><td>Y</td><td>Y</td><td>R</td><td>q₁</td><td>Skip over already marked b's</td></tr>
+        <tr><td>q₁</td><td>b</td><td>Y</td><td>L</td><td>q₂</td><td>Mark 'b' with Y, go back</td></tr>
+        <tr><td>q₂</td><td>Y</td><td>Y</td><td>L</td><td>q₂</td><td>Skip over marked b's going left</td></tr>
+        <tr><td>q₂</td><td>a</td><td>a</td><td>L</td><td>q₂</td><td>Skip over a's going left</td></tr>
+        <tr><td>q₂</td><td>X</td><td>X</td><td>R</td><td>q₀</td><td>Found leftmost X, go right to repeat</td></tr>
+        <tr><td>q₃</td><td>Y</td><td>Y</td><td>R</td><td>q₃</td><td>Verify all Y's (remaining b's)</td></tr>
+        <tr><td>q₃</td><td>B</td><td>B</td><td>—</td><td><b>qₐ ACCEPT</b></td><td>All matched! Accept</td></tr>
+        <tr><td>q₁</td><td>B</td><td>B</td><td>—</td><td><b>REJECT</b></td><td>More a's than b's</td></tr>
+      </table>
+    </div>
+
+    <!-- TM Diagram -->
+    <div class="ans-section">
+      <div class="ans-title">TM State Diagram</div>
+      <div class="diagram-box">
+        <svg width="560" height="200" viewBox="0 0 560 200">
+          <defs><marker id="tmh" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#1a1a2e"/></marker></defs>
+          <!-- start -->
+          <line x1="8" y1="90" x2="40" y2="90" stroke="#1a1a2e" stroke-width="2" marker-end="url(#tmh)"/>
+          <!-- q0 -->
+          <circle cx="68" cy="90" r="26" fill="#eef4ff" stroke="#1a56db" stroke-width="2.5"/>
+          <text x="68" y="96" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#1a56db" font-weight="700">q₀</text>
+          <!-- q1 -->
+          <circle cx="200" cy="90" r="26" fill="#fff9ee" stroke="#e67e22" stroke-width="2.5"/>
+          <text x="200" y="96" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#e67e22" font-weight="700">q₁</text>
+          <!-- q2 -->
+          <circle cx="340" cy="90" r="26" fill="#fef2f0" stroke="#c0392b" stroke-width="2.5"/>
+          <text x="340" y="96" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="700">q₂</text>
+          <!-- q3 -->
+          <circle cx="460" cy="90" r="26" fill="#f5f0ff" stroke="#5b2d8e" stroke-width="2.5"/>
+          <text x="460" y="96" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#5b2d8e" font-weight="700">q₃</text>
+          <!-- qa accept -->
+          <circle cx="460" cy="170" r="26" fill="#eefaf4" stroke="#1a7a4a" stroke-width="2.5"/>
+          <circle cx="460" cy="170" r="19" fill="none" stroke="#1a7a4a" stroke-width="1.5"/>
+          <text x="460" y="176" font-family="'JetBrains Mono'" font-size="11" text-anchor="middle" fill="#1a7a4a" font-weight="700">qₐ</text>
+
+          <!-- transitions -->
+          <line x1="94" y1="90" x2="172" y2="90" stroke="#1a56db" stroke-width="1.8" marker-end="url(#tmh)"/>
+          <text x="133" y="79" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="700">a/X,R</text>
+
+          <line x1="226" y1="90" x2="312" y2="90" stroke="#e67e22" stroke-width="1.8" marker-end="url(#tmh)"/>
+          <text x="269" y="79" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="700">b/Y,L</text>
+
+          <!-- q2 → q0 (curve below) -->
+          <path d="M320,110 C260,160 130,160 90,110" fill="none" stroke="#c0392b" stroke-width="1.8" marker-end="url(#tmh)"/>
+          <text x="205" y="180" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="700">X/X,R</text>
+
+          <!-- q0 → q3 on Y -->
+          <path d="M88,68 C180,20 370,20 438,68" fill="none" stroke="#1a56db" stroke-width="1.8" marker-end="url(#tmh)"/>
+          <text x="263" y="16" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#5b2d8e" font-weight="700">Y/Y,R</text>
+
+          <!-- q3 → qa on B -->
+          <line x1="460" y1="116" x2="460" y2="143" stroke="#5b2d8e" stroke-width="1.8" marker-end="url(#tmh)"/>
+          <text x="480" y="134" font-family="'JetBrains Mono'" font-size="9" fill="#5b2d8e" font-weight="700">B/B</text>
+
+          <!-- self loops -->
+          <path d="M185,64 C170,24 228,24 215,64" fill="none" stroke="#e67e22" stroke-width="1.5" marker-end="url(#tmh)"/>
+          <text x="200" y="20" font-family="'JetBrains Mono'" font-size="8" text-anchor="middle" fill="#888">a/a,R | Y/Y,R</text>
+
+          <path d="M325,64 C310,24 368,24 355,64" fill="none" stroke="#c0392b" stroke-width="1.5" marker-end="url(#tmh)"/>
+          <text x="340" y="20" font-family="'JetBrains Mono'" font-size="8" text-anchor="middle" fill="#888">a/a,L | Y/Y,L</text>
+
+          <path d="M445,64 C430,28 490,28 475,64" fill="none" stroke="#5b2d8e" stroke-width="1.5" marker-end="url(#tmh)"/>
+          <text x="462" y="24" font-family="'JetBrains Mono'" font-size="8" text-anchor="middle" fill="#888">Y/Y,R</text>
+        </svg>
+        <div class="diagram-caption">Figure 5.2 — TM State Diagram for aⁿbⁿ. Notation: symbol_read/symbol_write, direction</div>
+      </div>
+    </div>
+
+    <div class="ans-section">
+      <div class="ans-title">Trace for input "aabb"</div>
+      <div class="trace">
+<span class="h">Tape      : </span><span class="s">a a b b B</span>
+<span class="h">Step 1 q₀: </span><span class="s">X a b b B</span>  <span class="arrow">→ q₁ (replaced a→X, move R)</span>
+<span class="h">Step 2 q₁: </span><span class="s">X a Y b B</span>  <span class="arrow">→ q₂ (found b→Y, move L)</span>
+<span class="h">Step 3 q₂: </span><span class="s">X a Y b B</span>  <span class="arrow">→ q₀ (found X, move R)</span>
+<span class="h">Step 4 q₀: </span><span class="s">X X Y b B</span>  <span class="arrow">→ q₁ (replaced a→X, move R)</span>
+<span class="h">Step 5 q₁: </span><span class="s">X X Y Y B</span>  <span class="arrow">→ q₂ (found b→Y, move L)</span>
+<span class="h">Step 6 q₂: </span><span class="s">X X Y Y B</span>  <span class="arrow">→ q₀ (found X, move R)</span>
+<span class="h">Step 7 q₀: </span><span class="s">X X Y Y B</span>  <span class="arrow">→ q₃ (Y found, all a's matched)</span>
+<span class="h">Step 8 q₃: </span><span class="s">X X Y Y B</span>  <span class="arrow">→ qₐ ACCEPT ✓ (blank found)</span>
+      </div>
+      <div class="note-green"><b>"aabb" ∈ L ✓</b> — TM accepted because equal number of a's and b's (n=2).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+  Q5(c) — Universal Turing Machine
+════════════════════════════════════ -->
+<div class="q-block" id="q5c">
+  <div class="q-header">
+    <h2>Q 5(c) — Universal Turing Machine</h2>
+    <div class="meta"><span class="tag tag-marks">05 Marks</span><span class="tag tag-co">CO4</span><span class="tag tag-bl">BL1</span></div>
+  </div>
+  <div class="q-body">
+    <div class="question-text"><strong>Question:</strong> Write a note on Universal Turing Machine in detail.</div>
+
+    <div class="ans-section">
+      <div class="ans-title">Definition</div>
+      <div class="def-box">
+        <div class="label">UNIVERSAL TURING MACHINE (UTM)</div>
+        A Universal Turing Machine <b>U</b> is a special TM that can <b>simulate any other Turing Machine M</b> on any input w, given the encoding of M and w as its input.
+        <div class="formula" style="margin-top:10px"><span class="val">U takes input: ⟨M, w⟩</span>
+  M = encoding of any TM (as a string)
+  w = input string for M
+  U simulates M on w and:
+    → Accepts if M accepts w
+    → Rejects if M rejects w
+    → Loops if M loops on w</div>
+      </div>
+    </div>
+
+    <!-- UTM Diagram -->
+    <div class="ans-section">
+      <div class="ans-title">Architecture of UTM (3-Tape Model)</div>
+      <div class="diagram-box">
+        <svg width="560" height="240" viewBox="0 0 560 240">
+          <!-- Tape 1: encoding of M -->
+          <rect x="20" y="16" width="520" height="36" rx="4" fill="#eef4ff" stroke="#1a56db" stroke-width="1.5"/>
+          <text x="30" y="30" font-family="'JetBrains Mono'" font-size="9" fill="#1a56db" font-weight="700">TAPE 1: Encoding of M (transition function δ of TM M)</text>
+          <text x="300" y="44" font-family="'JetBrains Mono'" font-size="11" text-anchor="middle" fill="#555">q₀ a q₁ X R | q₁ a q₁ a R | q₁ b q₂ Y L | …</text>
+
+          <!-- Tape 2: simulation tape -->
+          <rect x="20" y="72" width="520" height="36" rx="4" fill="#fff9ee" stroke="#e67e22" stroke-width="1.5"/>
+          <text x="30" y="86" font-family="'JetBrains Mono'" font-size="9" fill="#e67e22" font-weight="700">TAPE 2: Simulation Tape (copy of M's tape — input w)</text>
+          <text x="300" y="100" font-family="'JetBrains Mono'" font-size="13" text-anchor="middle" fill="#555">a  a  b  b  B  B  B  …</text>
+
+          <!-- Tape 3: state -->
+          <rect x="20" y="128" width="260" height="36" rx="4" fill="#eefaf4" stroke="#1a7a4a" stroke-width="1.5"/>
+          <text x="30" y="142" font-family="'JetBrains Mono'" font-size="9" fill="#1a7a4a" font-weight="700">TAPE 3: Current State of M</text>
+          <text x="150" y="156" font-family="'JetBrains Mono'" font-size="13" text-anchor="middle" fill="#1a7a4a" font-weight="700">q₁</text>
+
+          <!-- UTM control -->
+          <rect x="300" y="128" width="240" height="80" rx="6" fill="#f5f0ff" stroke="#5b2d8e" stroke-width="2"/>
+          <text x="420" y="152" font-family="'Playfair Display'" font-size="13" text-anchor="middle" font-weight="700" fill="#5b2d8e">UTM Control Unit</text>
+          <text x="420" y="170" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#555">Looks up δ of M on Tape 1</text>
+          <text x="420" y="184" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#555">Applies move to Tape 2</text>
+          <text x="420" y="198" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#555">Updates state on Tape 3</text>
+
+          <!-- caption -->
+          <text x="280" y="228" font-family="'JetBrains Mono'" font-size="10" text-anchor="middle" fill="#5b2d8e" font-weight="700">U accepts ⟨M,w⟩ ⟺ M accepts w</text>
+        </svg>
+        <div class="diagram-caption">Figure 5.3 — UTM Architecture. Three tapes: (1) encoding of M, (2) simulation tape, (3) current state of M.</div>
+      </div>
+    </div>
+
+    <div class="ans-section">
+      <div class="ans-title">Significance of UTM</div>
+      <table>
+        <tr><th>#</th><th>Point</th><th>Explanation</th></tr>
+        <tr><td>1</td><td><b>General-Purpose Computer</b></td><td>Models a modern computer — one machine that can run any program stored in memory.</td></tr>
+        <tr><td>2</td><td><b>Stored-Program Concept</b></td><td>The program (TM encoding) is data. This is the foundation of Von Neumann architecture.</td></tr>
+        <tr><td>3</td><td><b>Undecidability Proof</b></td><td>UTM is used to prove the Halting Problem is undecidable via diagonalization argument.</td></tr>
+        <tr><td>4</td><td><b>Church-Turing Thesis</b></td><td>Any effectively computable function can be computed by a TM → UTM computes everything computable.</td></tr>
+        <tr><td>5</td><td><b>Theoretical Importance</b></td><td>Shows there exists a single most-powerful algorithm (U) that subsumes all other algorithms.</td></tr>
+      </table>
+      <div class="note-green"><b>Key Fact:</b> Your laptop / smartphone is essentially a UTM! Any program you run is an encoding of a specific TM, and the CPU/OS acts as the UTM simulating it.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+  Q6(a) — Variants of TM
+════════════════════════════════════ -->
+<div class="q-block" id="q6a">
+  <div class="q-header">
+    <h2>Q 6(a) — Variants of Turing Machine</h2>
+    <div class="meta"><span class="tag tag-marks">05 Marks</span><span class="tag tag-co">CO4</span><span class="tag tag-bl">BL2</span></div>
+  </div>
+  <div class="q-body">
+    <div class="question-text"><strong>Question:</strong> Discuss different variants of Turing machine.</div>
+
+    <div class="ans-section">
+      <div class="ans-title">Key Principle</div>
+      <div class="note-blue">All variants of TM are <b>equivalent in computational power</b> to the standard TM. They can simulate each other. They may differ in efficiency (time/space), but not in what they can compute.</div>
+    </div>
+
+    <table>
+      <tr><th>Variant</th><th>Description</th><th>Difference from Standard TM</th><th>Power</th></tr>
+      <tr><td><b>Standard TM</b></td><td>Single infinite tape, single R/W head</td><td>Base model</td><td>Base</td></tr>
+      <tr><td><b>Multi-tape TM</b></td><td>k tapes (k≥2), each with its own R/W head</td><td>Can read/write k symbols simultaneously</td><td>= TM (faster by polynomial)</td></tr>
+      <tr><td><b>Non-deterministic TM (NTM)</b></td><td>Multiple transitions possible per configuration</td><td>Can "branch" — accepts if ANY branch accepts</td><td>= TM (NTM can be simulated by TM)</td></tr>
+      <tr><td><b>Semi-infinite Tape TM</b></td><td>Tape extends only to the right; left-bounded</td><td>Cannot move left of start position</td><td>= TM</td></tr>
+      <tr><td><b>Multi-head TM</b></td><td>Multiple R/W heads on single tape</td><td>Multiple heads can read/write independently</td><td>= TM</td></tr>
+      <tr><td><b>2-Dimensional TM</b></td><td>Tape is a 2D grid; head moves U/D/L/R</td><td>Can move in 2 dimensions</td><td>= TM</td></tr>
+      <tr><td><b>Two-stack PDA</b></td><td>PDA with 2 stacks instead of 1</td><td>Two stacks simulate a TM tape</td><td>= TM</td></tr>
+      <tr><td><b>Read-Only TM</b></td><td>Cannot write on tape (only reads)</td><td>Input is read-only; only finite memory</td><td>= DFA (weaker!)</td></tr>
+    </table>
+
+    <!-- Multi-tape TM diagram -->
+    <div class="diagram-box" style="margin-top:16px">
+      <svg width="500" height="160" viewBox="0 0 500 160">
+        <text x="250" y="16" font-family="'JetBrains Mono'" font-size="10" text-anchor="middle" fill="#5b2d8e" font-weight="700">Multi-tape TM (k=3)</text>
+        <!-- Tape 1 -->
+        <rect x="20" y="24" width="420" height="28" rx="3" fill="#eef4ff" stroke="#1a56db" stroke-width="1.2"/>
+        <text x="30" y="36" font-family="'JetBrains Mono'" font-size="8" fill="#1a56db">Tape 1:</text>
+        <text x="100" y="42" font-family="'JetBrains Mono'" font-size="12" fill="#555">a  a  b  b  B  B  …</text>
+        <polygon points="140,52 130,68 150,68" fill="#1a56db"/>
+        <!-- Tape 2 -->
+        <rect x="20" y="80" width="420" height="28" rx="3" fill="#fff9ee" stroke="#e67e22" stroke-width="1.2"/>
+        <text x="30" y="92" font-family="'JetBrains Mono'" font-size="8" fill="#e67e22">Tape 2:</text>
+        <text x="100" y="98" font-family="'JetBrains Mono'" font-size="12" fill="#555">X  X  Y  Y  B  B  …</text>
+        <polygon points="200,108 190,124 210,124" fill="#e67e22"/>
+        <!-- Tape 3 -->
+        <rect x="20" y="136" width="420" height="20" rx="3" fill="#eefaf4" stroke="#1a7a4a" stroke-width="1.2"/>
+        <text x="30" y="149" font-family="'JetBrains Mono'" font-size="8" fill="#1a7a4a">Tape 3: work tape  B  B  B  …</text>
+        <!-- Control box -->
+        <rect x="440" y="60" width="55" height="60" rx="4" fill="#f5f0ff" stroke="#5b2d8e" stroke-width="1.5"/>
+        <text x="467" y="82" font-family="'JetBrains Mono'" font-size="8" text-anchor="middle" fill="#5b2d8e" font-weight="700">CTRL</text>
+        <text x="467" y="96" font-family="'JetBrains Mono'" font-size="7" text-anchor="middle" fill="#888">finite</text>
+        <text x="467" y="108" font-family="'JetBrains Mono'" font-size="7" text-anchor="middle" fill="#888">control</text>
+      </svg>
+      <div class="diagram-caption">Figure 6.1 — Multi-tape TM with 3 tapes. Each tape has its own R/W head.</div>
+    </div>
+    <div class="note-green"><b>Simulation:</b> A standard TM can simulate a k-tape TM with at most O(t²) time overhead where t = time of k-tape TM.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+  Q6(b) — Halting and Non-Halting TM
+════════════════════════════════════ -->
+<div class="q-block" id="q6b">
+  <div class="q-header">
+    <h2>Q 6(b) — Halting and Non-Halting Turing Machine</h2>
+    <div class="meta"><span class="tag tag-marks">05 Marks</span><span class="tag tag-co">CO4</span><span class="tag tag-bl">BL2</span></div>
+  </div>
+  <div class="q-body">
+    <div class="question-text"><strong>Question:</strong> Explain the terms Halting Turing machine and Non-Halting Turing machine.</div>
+
+    <div class="grid2">
+      <div class="ans-section">
+        <div class="ans-title" style="color:var(--green)">Halting Turing Machine</div>
+        <div class="def-box">
+          <div class="label">DEFINITION</div>
+          A TM M is called a <b>Halting TM</b> (also called a <b>Decider</b> or <b>Total TM</b>) if M halts on <b>every</b> possible input string w ∈ Σ*.
+        </div>
+        <ul class="bullets" style="margin-top:10px">
+          <li>Always terminates — either in accept state or reject state.</li>
+          <li>Never loops forever on any input.</li>
+          <li>The language it recognizes is called <b>Turing-Decidable</b> (Recursive Language).</li>
+          <li>Gives definite YES/NO answer for every input.</li>
+        </ul>
+        <div class="formula">For all w ∈ Σ*:
+  M halts in qₐ (ACCEPT) if w ∈ L
+  M halts in qᵣ (REJECT) if w ∉ L</div>
+        <div class="note-green"><b>Example:</b> TM that checks if a binary number is even — always halts by reading last bit.</div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-title" style="color:var(--red)">Non-Halting Turing Machine</div>
+        <div class="def-box">
+          <div class="label">DEFINITION</div>
+          A TM M is called a <b>Non-Halting TM</b> (also called a <b>Recognizer</b>) if there exists some input w for which M <b>loops forever</b> (never halts).
+        </div>
+        <ul class="bullets" style="margin-top:10px">
+          <li>May loop forever on some inputs (neither accept nor reject).</li>
+          <li>Only guarantees to halt on strings it accepts.</li>
+          <li>The language is called <b>Turing-Recognizable</b> (Recursively Enumerable).</li>
+          <li>Cannot always give a definite NO answer.</li>
+        </ul>
+        <div class="formula">For w ∈ Σ*:
+  If w ∈ L: M halts in qₐ (ACCEPT)
+  If w ∉ L: M may reject OR loop ∞</div>
+        <div class="note-red"><b>Example:</b> TM searching for a proof of a theorem — accepts if proof found, but may loop if no proof exists.</div>
+      </div>
+    </div>
+
+    <!-- Comparison Table -->
+    <div class="ans-section">
+      <div class="ans-title">Comparison</div>
+      <table>
+        <tr><th>Property</th><th>Halting TM (Decider)</th><th>Non-Halting TM (Recognizer)</th></tr>
+        <tr><td>Halts on all inputs?</td><td class="accept-cell">YES — always</td><td class="reject-cell">NO — may loop</td></tr>
+        <tr><td>Language type</td><td>Recursive (Decidable)</td><td>Recursively Enumerable</td></tr>
+        <tr><td>Answer for w∉L</td><td>Definite REJECT</td><td>May loop (no answer)</td></tr>
+        <tr><td>Closed under complement?</td><td class="accept-cell">Yes</td><td class="reject-cell">Not always</td></tr>
+        <tr><td>Example</td><td>TM for even-length strings</td><td>TM that searches for valid proofs</td></tr>
+        <tr><td>Hierarchy</td><td>Recursive ⊂ RE</td><td>RE ⊃ Recursive</td></tr>
+      </table>
+    </div>
+
+    <!-- Halting Problem -->
+    <div class="ans-section">
+      <div class="ans-title">The Halting Problem (Key Concept)</div>
+      <div class="note-red">
+        <b>Halting Problem:</b> "Given any TM M and input w, does M halt on w?" is <b>UNDECIDABLE</b>.<br>
+        This means: No TM (algorithm) can always correctly answer YES or NO to this question.<br>
+        <b>Proof:</b> By diagonalization (Alan Turing, 1936) — assume a halting-solver H exists → construct a TM D that contradicts H → contradiction → H cannot exist.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+  Q6(c) — ε-NFA and NULL Closure
+════════════════════════════════════ -->
+<div class="q-block" id="q6c">
+  <div class="q-header">
+    <h2>Q 6(c) — NFA with ε-transition and NULL Closure</h2>
+    <div class="meta"><span class="tag tag-marks">05 Marks</span><span class="tag tag-co">CO1</span><span class="tag tag-bl">BL2</span></div>
+  </div>
+  <div class="q-body">
+    <div class="question-text"><strong>Question:</strong> Define NFA with ε transition. What is NULL closure?</div>
+
+    <div class="ans-section">
+      <div class="ans-title">NFA with ε-transition (ε-NFA)</div>
+      <div class="def-box">
+        <div class="label">DEFINITION</div>
+        An <b>ε-NFA</b> (NFA with epsilon transitions) is an NFA that allows <b>spontaneous transitions</b> on ε (empty string) without consuming any input symbol. Formally:<br><br>
+        M = (Q, Σ, δ, q₀, F) where<br>
+        δ: Q × (Σ ∪ {ε}) → 2^Q &nbsp;&nbsp; <em>(transition on input symbols AND on ε)</em>
+      </div>
+      <p class="ans-text">An ε-move means the automaton can change state <b>without reading any input</b>. This allows easier design of automata.</p>
+
+      <!-- ε-NFA Diagram -->
+      <div class="diagram-box">
+        <svg width="500" height="160" viewBox="0 0 500 160">
+          <defs><marker id="eh" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#1a1a2e"/></marker></defs>
+          <!-- start -->
+          <line x1="10" y1="80" x2="45" y2="80" stroke="#1a1a2e" stroke-width="2" marker-end="url(#eh)"/>
+          <!-- q0 -->
+          <circle cx="72" cy="80" r="24" fill="#eef4ff" stroke="#1a56db" stroke-width="2.5"/>
+          <text x="72" y="86" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#1a56db" font-weight="700">q₀</text>
+          <!-- q1 -->
+          <circle cx="210" cy="80" r="24" fill="#fff9ee" stroke="#e67e22" stroke-width="2.5"/>
+          <text x="210" y="86" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#e67e22" font-weight="700">q₁</text>
+          <!-- q2 -->
+          <circle cx="350" cy="80" r="24" fill="#f5f0ff" stroke="#5b2d8e" stroke-width="2.5"/>
+          <text x="350" y="86" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#5b2d8e" font-weight="700">q₂</text>
+          <!-- q3 accept -->
+          <circle cx="460" cy="80" r="24" fill="#eefaf4" stroke="#1a7a4a" stroke-width="2.5"/>
+          <circle cx="460" cy="80" r="18" fill="none" stroke="#1a7a4a" stroke-width="1.5"/>
+          <text x="460" y="86" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#1a7a4a" font-weight="700">q₃</text>
+
+          <!-- q0 →ε→ q1 -->
+          <line x1="96" y1="80" x2="184" y2="80" stroke="#1a56db" stroke-width="2" marker-end="url(#eh)"/>
+          <text x="140" y="68" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="700">ε</text>
+          <!-- q1 →a→ q2 -->
+          <line x1="234" y1="80" x2="324" y2="80" stroke="#e67e22" stroke-width="2" marker-end="url(#eh)"/>
+          <text x="279" y="68" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="700">a</text>
+          <!-- q2 →ε→ q3 -->
+          <line x1="374" y1="80" x2="434" y2="80" stroke="#5b2d8e" stroke-width="2" marker-end="url(#eh)"/>
+          <text x="404" y="68" font-family="'JetBrains Mono'" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="700">ε</text>
+
+          <!-- ε-closure labels -->
+          <text x="72" y="140" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#1a56db">ε-closure(q₀)</text>
+          <text x="72" y="153" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#1a56db">= {q₀,q₁}</text>
+          <text x="350" y="140" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#5b2d8e">ε-closure(q₂)</text>
+          <text x="350" y="153" font-family="'JetBrains Mono'" font-size="9" text-anchor="middle" fill="#5b2d8e">= {q₂,q₃}</text>
+        </svg>
+        <div class="diagram-caption">Figure 6.2 — ε-NFA: ε-transitions allow state changes without reading input</div>
+      </div>
+    </div>
+
+    <div class="ans-section">
+      <div class="ans-title">NULL Closure (ε-closure)</div>
+      <div class="def-box">
+        <div class="label">DEFINITION — NULL CLOSURE = ε-CLOSURE</div>
+        The <b>ε-closure</b> of a state q (written ε-closure(q) or ECLOSE(q)) is the set of all states reachable from q by taking <b>zero or more ε-transitions</b> (including q itself).
+      </div>
+      <div class="formula">ε-closure(q) = {q} ∪ {p | q →ε→* p}
+
+<span class="comment">Algorithm (BFS/DFS):</span>
+  1. Initialize: ECLOSE(q) = {q}
+  2. For each state p in ECLOSE(q):
+       For each ε-transition p →ε→ r:
+         Add r to ECLOSE(q)
+  3. Repeat until no new states added</div>
+
+      <div class="ans-section">
+        <div class="ans-title">Worked Example</div>
+        <p class="ans-text">Given: q₀ →ε→ q₁ →ε→ q₂, q₀ →a→ q₃, q₁ →b→ q₄</p>
+        <table>
+          <tr><th>State</th><th>ε-closure / NULL closure</th><th>Reason</th></tr>
+          <tr><td>q₀</td><td>{q₀, q₁, q₂}</td><td>q₀→ε→q₁→ε→q₂ (chain of ε-moves)</td></tr>
+          <tr><td>q₁</td><td>{q₁, q₂}</td><td>q₁→ε→q₂</td></tr>
+          <tr><td>q₂</td><td>{q₂}</td><td>No ε-transition from q₂</td></tr>
+          <tr><td>q₃</td><td>{q₃}</td><td>No ε-transition from q₃</td></tr>
+        </table>
+      </div>
+
+      <div class="ans-section">
+        <div class="ans-title">Use in ε-NFA → DFA Conversion</div>
+        <ol class="steps">
+          <li>Start state of DFA = ε-closure(q₀)</li>
+          <li>For each DFA state S and input a: Compute δ̂(S,a) = ε-closure(∪{δ(q,a) | q∈S})</li>
+          <li>Continue until no new states</li>
+          <li>DFA state is accepting if it contains any NFA accept state</li>
+        </ol>
+        <div class="note-green"><b>Key Fact:</b> ε-NFA, NFA, and DFA all recognize the same class of languages — Regular Languages. ε-transitions add convenience, not power.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- END NOTE -->
+<div style="background:var(--ink);color:#fff;padding:24px 30px;border-radius:8px;text-align:center;margin-top:30px;">
+  <p style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:#f5c842;">All Questions Answered — IT3401 Theory of Computer Science</p>
+  <p style="color:#aaa;margin-top:8px;font-size:0.85rem;">Q1(a) NFA→DFA · Q1(b) Moore Machine · Q2(a) Regex · Q2(b) Closure/Decision · Q3(a) Derivation Tree · Q3(b) Ambiguous Grammar · Q4(a) PDA · Q4(b) CFL Decision · Q4(c) CFL Closure · Q5(a) TM Definition · Q5(b) TM Design · Q5(c) UTM · Q6(a) TM Variants · Q6(b) Halting TM · Q6(c) ε-NFA</p>
+  <p style="color:#666;margin-top:6px;font-size:0.75rem;font-family:'JetBrains Mono',monospace;">Government College of Engineering, Karad · Summer 2025</p>
+</div>
+
+</div><!-- /main -->
+</body>
+</html>
